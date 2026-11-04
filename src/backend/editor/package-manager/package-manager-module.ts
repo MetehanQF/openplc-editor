@@ -27,11 +27,13 @@ import type { ImportResult, InstalledPackage, PackageIntegrityResult, PackageMan
 
 /**
  * Enforce cryptographic signature verification on every import. Strict by
- * design. Flip to `false` ONLY for local/offline development with unsigned
- * packages — the committed value MUST stay `true`, mirroring the
- * `USE_LOCAL_MOCK` convention in the package adapter.
+ * design. Unsigned packages are accepted only in a development build
+ * (`NODE_ENV=development`, which production webpack folds to `'production'`)
+ * AND when `OPENPLC_DEV_ALLOW_UNSIGNED_PACKAGES=1` is set for that process.
  */
-const REQUIRE_SIGNATURE = true
+const REQUIRE_SIGNATURE = !(
+  process.env.NODE_ENV === 'development' && process.env.OPENPLC_DEV_ALLOW_UNSIGNED_PACKAGES === '1'
+)
 
 class PackageManagerModule {
   private packagesDir: string

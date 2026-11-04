@@ -1,0 +1,132 @@
+{
+  "formatVersion": "1.0",
+  "package": {
+    "id": "com.local.stm32f407-discovery",
+    "name": "STM32F407 Discovery Development",
+    "version": "0.1.0",
+    "vendor": {
+      "name": "Local Development",
+      "url": "https://github.com/stm32duino",
+      "logo": "assets/logo.png"
+    },
+    "description": "Experimental OpenPLC HAL for STM32F407VG Discovery",
+    "license": "GPL-3.0",
+    "minEditorVersion": "4.3.0",
+    "inDevelopment": true
+  },
+  "devices": [
+    {
+      "id": "discovery-stm32-f407vg-swd",
+      "name": "STM32F407 Discovery (SWD)",
+      "category": "Development Board",
+      "preview": "assets/boards/generic.png",
+      "target": {
+        "type": "arduino-cli",
+        "core": "STMicroelectronics:stm32",
+        "platform": "STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG,upload_method=swdMethod",
+        "coreVersion": "2.12.0"
+      },
+      "specs": {
+        "CPU": "STM32F407VG Cortex-M4 168MHz",
+        "RAM": "192 KB",
+        "Flash": "1 MB",
+        "Digital Pins": "1 DI / 1 DO (defaults)",
+        "Analog Pins": "1 AI / 1 AO (provisional)",
+        "PWM Pins": "PB6 (provisional)",
+        "WiFi": "No",
+        "Bluetooth": "No",
+        "Ethernet": "No (optional W5x00 SPI shield)"
+      },
+      "hal": {
+        "type": "arduino-hal",
+        "source": "hal/arduino/stm32_f407vg_discovery.cpp",
+        "define": "BOARD_STM32_F407VG_DISCOVERY",
+        "compilerFlags": {
+          "c_flags": [
+            "-MMD",
+            "-c",
+            "-Wno-incompatible-pointer-types"
+          ]
+        },
+        "extraArduinoLibraries": [
+          "Ethernet",
+          "EthernetENC"
+        ]
+      },
+      "defaults": {
+        "pins": {
+          "defaultDin": [
+            "PA0"
+          ],
+          "defaultDout": [
+            "PD12"
+          ],
+          "defaultAin": [
+            "PA1"
+          ],
+          "defaultAout": [
+            "PB6"
+          ]
+        }
+      },
+      "screens": {
+        "Serial": "screens/serial.json",
+        "Network": "screens/network-spi.json"
+      },
+      "serialPorts": [
+        "Serial"
+      ],
+      "defaultSerial": "Serial",
+      "debug": {
+        "channels": [
+          {
+            "label": "Modbus RTU",
+            "channel": "rtu",
+            "params": {
+              "port": {
+                "$ref": "configuration.communicationPort",
+                "required": "No serial port selected. Pick a port in the Board Settings screen."
+              },
+              "baudRate": {
+                "$ref": "screens.serial.baud_rate",
+                "default": "115200",
+                "as": "number"
+              },
+              "slaveId": 1
+            }
+          },
+          {
+            "label": "Modbus TCP",
+            "channel": "tcp",
+            "enabledWhen": {
+              "$ref": "screens.network.enabled"
+            },
+            "params": {
+              "ipAddress": {
+                "$ref": "screens.network.ip_address"
+              }
+            },
+            "prompts": [
+              {
+                "when": {
+                  "$ref": "screens.network.enable_dhcp"
+                },
+                "field": "ipAddress",
+                "title": "Target IP Address",
+                "message": "Enter the device's current DHCP-assigned IP address.",
+                "cacheKey": "lastDhcpIp"
+              }
+            ]
+          }
+        ]
+      },
+      "networkInterfaces": [
+        "Ethernet"
+      ],
+      "capabilities": {
+        "s7Server": false,
+        "opcuaServer": false
+      }
+    }
+  ]
+}

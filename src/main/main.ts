@@ -244,6 +244,22 @@ const createMainWindow = async () => {
   // Load the Url or index.html file;
   void mainWindow.loadURL(resolveHtmlPath('index.html'))
 
+  // Dev only: Electron can start before webpack-dev-server finishes compiling; retry instead of staying blank.
+  if (process.env.NODE_ENV === 'development') {
+    mainWindow.webContents.on('did-fail-load', (_event, errorCode, _description, validatedURL, isMainFrame) => {
+      const ERR_CONNECTION_REFUSED = -102
+      if (!isMainFrame || errorCode !== ERR_CONNECTION_REFUSED) return
+      logger.info(`Dev server not ready, retrying ${validatedURL}`)
+      setTimeout(() => void mainWindow?.loadURL(validatedURL).catch(() => undefined), 2000)
+    })
+    mainWindow.webContents.on('console-message', (_event, level, message, line, sourceId) => {
+      if (level >= 2) logger.warn(`[renderer] ${message} (${sourceId}:${line})`)
+    })
+    mainWindow.webContents.on('preload-error', (_event, preloadPath, error) => {
+      logger.error(`[preload] ${preloadPath}: ${getErrorMessage(error)}`)
+    })
+  }
+
   // Save window bounds on resize, close, and move events
   const saveBounds = () => {
     store.set('window.bounds', mainWindow?.getBounds())
