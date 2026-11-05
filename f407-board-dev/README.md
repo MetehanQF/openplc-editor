@@ -4,7 +4,8 @@
 Hedef: `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG,upload_method=swdMethod`, çekirdek 2.12.0
 (resmî STM32 paketiyle aynı sürüm).
 
-Varsayılan pinler: `%IX0.0` → PA0 (USER butonu), `%QX0.0` → PD12 (yeşil LED).
+Varsayılan pinler: `%IX0.0` → PA0 (USER butonu); çıkış önerileri PD12 yeşil, PD13 turuncu,
+PD14 kırmızı, PD15 mavi LED (ör. `%QX0.0`–`%QX0.3`).
 Analog pinler (PA1 / PB6) geçicidir.
 
 ## Geliştirme sürümünü çalıştırma (PowerShell)
@@ -54,8 +55,24 @@ Editör, kullanıcının elle değiştirdiği `directories` değerlerini ezmez.
 npx electron ./openplc-cli.dev.js --cli compile <proje-klasörü> --target "STM32F407 Discovery (SWD)"
 ```
 
-Projede kart seçilmiş ve `devices/pin-mapping.json` içinde PA0/PD12 eşlemesi olmalıdır
-(arayüzde kart seçilince otomatik oluşur).
+Projede kart seçilmiş ve `devices/pin-mapping.json` içinde PA0/PD12 eşlemesi olmalıdır.
+Editör pinleri otomatik eklemez: Device → Pin Mapping → "+" ile ekleyin (manifest varsayılanları
+açılır listede öneri olarak çıkar).
+
+## Debug bağlantısı (USB-UART adaptörü)
+
+Firmware, editörün debug protokolünü `Serial` = USART2 üzerinden 115200 baud ile sunar.
+Bu kartta ST-LINK sanal COM portu (COM7) PA2/PA3'e bağlı değil; COM7 üzerinden yanıt gelmez.
+3,3 V USB-UART adaptörü kullanın (5 V TTL kullanmayın):
+
+| Adaptör | Discovery |
+|---|---|
+| RX  | PA2 (USART2 TX) |
+| TX  | PA3 (USART2 RX) |
+| GND | GND |
+
+Adaptörün VCC'sini bağlamayın; kart ST-LINK USB'sinden beslenir. Editörde Communication Port
+olarak adaptörün COM portunu seçip Connect'e basın.
 
 ## Karta yükleme (ST-LINK çalıştıktan sonra)
 

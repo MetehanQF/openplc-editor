@@ -3,7 +3,7 @@
   "package": {
     "id": "com.local.stm32f407-discovery",
     "name": "STM32F407 Discovery Development",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "vendor": {
       "name": "Local Development",
       "url": "https://github.com/stm32duino",
@@ -30,7 +30,7 @@
         "CPU": "STM32F407VG Cortex-M4 168MHz",
         "RAM": "192 KB",
         "Flash": "1 MB",
-        "Digital Pins": "1 DI / 1 DO (defaults)",
+        "Digital Pins": "1 DI (PA0 button) / 4 DO (PD12-PD15 LEDs)",
         "Analog Pins": "1 AI / 1 AO (provisional)",
         "PWM Pins": "PB6 (provisional)",
         "WiFi": "No",
@@ -59,7 +59,10 @@
             "PA0"
           ],
           "defaultDout": [
-            "PD12"
+            "PD12",
+            "PD13",
+            "PD14",
+            "PD15"
           ],
           "defaultAin": [
             "PA1"

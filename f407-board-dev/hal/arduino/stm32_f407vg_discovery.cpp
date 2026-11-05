@@ -10,7 +10,7 @@ extern "C" {
 Pins come from the board configuration via defines.h (PINMASK_*).
 Package defaults (first bring-up):
 Digital In:  PA0  - USER button (B1, external pull-down)   (%IX0.0)
-Digital Out: PD12 - LD4 green LED                          (%QX0.0)
+Digital Out: PD12 green, PD13 orange, PD14 red, PD15 blue  (%QX0.0 - %QX0.3)
 Analog In:   PA1  - provisional                            (%IW0)
 Analog Out:  PB6  - provisional PWM                        (%QW0)
 *****************************************************************/
