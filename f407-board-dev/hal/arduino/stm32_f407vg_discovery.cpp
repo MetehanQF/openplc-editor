@@ -23,6 +23,9 @@ uint8_t pinMask_AOUT[] = {PINMASK_AOUT};
 
 void hardwareInit()
 {
+    // STM32duino defaults to 10-bit reads; 12-bit (0-4095) * 16 fills the 0-65535 %IW range.
+    analogReadResolution(12);
+
     for (int i = 0; i < NUM_DISCRETE_INPUT; i++)
     {
         pinMode(pinMask_DIN[i], INPUT);

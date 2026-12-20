@@ -3,7 +3,7 @@
   "package": {
     "id": "com.local.stm32f407-discovery",
     "name": "STM32F407 Discovery Development",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "vendor": {
       "name": "Local Development",
       "url": "https://github.com/stm32duino",
